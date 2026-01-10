@@ -24,12 +24,12 @@ Esta aplicación permite explorar los episodios de la serie Rick and Morty media
 ### Backend
 - **.NET 8** - Framework web de Microsoft
 - **ASP.NET Core Web API** - Para crear la API REST
-- **Polly** - Resiliencia (retry policies, circuit breaker)
+- **Polly** (preparado) - Resiliencia (retry policies, circuit breaker)
 - **Swagger/OpenAPI** - Documentación de la API
 - **C# 12** - Lenguaje de programación
 
 ### Frontend
-- **Angular 21** - Framework de Google
+- **Angular 18+** - Framework de Google
 - **TypeScript 5.9** - Lenguaje tipado
 - **RxJS 7.8** - Programación reactiva
 - **Signals** - Estado reactivo moderno (Angular 16+)
@@ -57,7 +57,7 @@ Esta aplicación permite explorar los episodios de la serie Rick and Morty media
 
 - **Node.js** 18+ y npm
 - **.NET SDK 8.0**
-- **Angular CLI** 21+
+- **Angular CLI** 18+
 - **Git**
 
 ## Instalación y Ejecución
@@ -99,15 +99,11 @@ PruebaTecnicaCarsales/
 │
 ├── backend/
 │   └── RickAndMortyBFF/
-│       ├── Configuration/      # Options Pattern
-│       ├── Constants/          # Constantes de la app
-│       ├── Controllers/        # API Controllers
-│       ├── DTOs/              # Data Transfer Objects
-│       ├── Exceptions/        # Custom Exceptions
-│       ├── Mappers/           # Object Mappers
-│       ├── Middleware/        # Error Handling Middleware
-│       ├── Models/            # Domain Models
-│       ├── Services/          # Business Logic
+│       ├── Clients/           # HttpClients y acceso a APIs externas
+│       ├── Services/          # Lógica del BFF: orquestación, reglas de presentación, paginación y mapping
+│       ├── Controllers/       # API Controllers
+│       ├── Contracts/         # Contratos de datos # DTOs expuestos al frontend # Modelos de deserialización API externa # Options Pattern (configuración tipada)
+│       ├── Common/            # Cross-cutting concerns # ErrorResponse, Custom Exceptions # Error Handling Middleware
 │       ├── Program.cs         # Entry point
 │       ├── appsettings.json   # Configuration
 │       └── BUENAS_PRACTICAS.md
@@ -144,12 +140,12 @@ PruebaTecnicaCarsales/
 - ✅ DTOs para respuestas
 - ✅ Manejo de errores centralizado (Middleware)
 - ✅ Logging estructurado
-- ✅ Políticas de resiliencia (Polly)
+- ✅ Preparado para políticas de resiliencia (Polly)
 - ✅ Health Checks
 - ✅ Documentación Swagger
 
 ### Frontend ✅
-- ✅ Angular 21
+- ✅ Angular 18+
 - ✅ Tipado estricto de variables
 - ✅ Standalone components (Angular 15+)
 - ✅ Signals para estado reactivo (Angular 16+)
@@ -174,7 +170,7 @@ PruebaTecnicaCarsales/
 - **Options Pattern**: Configuración fuertemente tipada
 - **DTO Pattern**: Separación de modelos de API
 - **Mapper Pattern**: Conversión centralizada
-- **Repository/Service Pattern**: Separación de responsabilidades
+- **Client/Service Pattern**: separación de orquestación y acceso externo
 - **Middleware Pattern**: Cross-cutting concerns
 
 #### Resiliencia (Polly)
@@ -189,7 +185,7 @@ PruebaTecnicaCarsales/
 - Constantes para evitar magic strings
 - Documentación XML para Swagger
 
-### Frontend (Angular 21)
+### Frontend (Angular 18+)
 
 #### Características Modernas
 - **Signals**: Estado reactivo más eficiente
@@ -348,13 +344,12 @@ ng build --configuration production
 ## Autor
 
 **Desarrollado para**: Prueba Técnica Carsales
-**Stack**: .NET 8 + Angular 21
+**Stack**: .NET 8 + Angular 18+
 **Arquitectura**: Backend for Frontend (BFF)
 
 ## Licencia
 
-Este proyecto fue desarrollado como parte de una prueba técnica.
+Este proyecto fue desarrollado como una prueba técnica y tiene como objetivo demostrar buenas prácticas, separación de responsabilidades y uso de tecnologías modernas en un contexto real de Backend for Frontend.
 
----
 
-**Nota**: Este proyecto demuestra conocimientos avanzados de arquitectura, patrones de diseño, buenas prácticas y tecnologías modernas tanto en backend como frontend.
+ 
